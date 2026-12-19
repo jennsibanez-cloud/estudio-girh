@@ -1,0 +1,256 @@
+/* Ajustes propios de la web publicada (laptop y móvil). Se carga después de app.css y sala.css. */
+
+/* =====================================================================
+   ENTRADA (contraseña) y avisos de imagen
+   ===================================================================== */
+body.entrada-activa #nav, body.entrada-activa #drum, body.entrada-activa #salir { display: none; }
+.entrada { max-width: 520px; margin: 6vh auto 0; }
+.entrada h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 7vw, 56px); line-height: 1.05; }
+.ent-frase { font: 500 20px/1.35 var(--cond); color: var(--tinta2); margin: 10px 0 26px; }
+.ent-form { display: flex; flex-direction: column; gap: 8px; border-top: 1.5px solid var(--tinta); padding-top: 18px; }
+.ent-form > label { font: 600 18px var(--cond); letter-spacing: .02em; }
+.ent-campo { display: flex; gap: 8px; }
+.ent-input { flex: 1 1 auto; min-width: 0; min-height: 48px; font: 500 18px var(--cond); padding: 8px 12px; color: var(--tinta); background: var(--claro); border: 1.5px solid var(--tinta); border-radius: 2px; }
+.ent-input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.ent-ver { min-height: 48px; min-width: 96px; justify-content: center; }
+.ent-msg { min-height: 1.4em; margin: 2px 0; font: 600 17px/1.35 var(--cond); color: #8a1f1f; }
+.ent-rec { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 500 18px var(--cond); cursor: pointer; }
+.ent-rec input { width: 24px; height: 24px; accent-color: var(--tinta); }
+.ent-ok { min-height: 52px; justify-content: center; }
+.olvidar { margin: 48px 0 0; text-align: center; }
+.olvidar .btn { min-height: 48px; }
+img.img-error { display: inline-block; min-height: 48px; padding: 10px 12px; font: 500 17px/1.3 var(--cond); color: var(--tinta2); background: #fff; border: 1.5px dashed var(--gris); }
+
+/* =====================================================================
+   LAPTOP (>= 1024 px)
+   ===================================================================== */
+@media (min-width: 1024px) {
+  main { max-width: 1240px; padding: 28px 28px 70px; }
+
+  /* ---------- pregunta: lee a la izquierda, decide a la derecha ---------- */
+  article.leer:has(> .opts) {
+    display: grid; max-width: none; margin: 0; align-content: start; column-gap: 36px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    /* meta | caso | enunciado | figura | relleno 1fr | atajos | acciones | dform | fb | sig */
+    grid-template-rows: auto auto auto auto 1fr auto auto auto auto auto;
+  }
+  article.leer:has(> .zoom) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  article.leer:has(> .opts.imgs) { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+  article.leer:has(> .opts) > .meta    { grid-area: 1 / 1 / 2 / -1; }
+  article.leer:has(> .opts) > .caso    { grid-area: 2 / 1 / 3 / 2; align-self: start; }
+  article.leer:has(> .opts) > .enun    { grid-area: 3 / 1 / 4 / 2; max-width: 62ch; }
+  article.leer:has(> .opts) > .zoom    { grid-area: 4 / 1 / 5 / 2; justify-self: center; align-self: start; width: fit-content; max-width: 100%; }
+  article.leer:has(> .opts) > .opts    { grid-area: 2 / 2 / 6 / 3; align-self: start; margin-bottom: 0; }
+  article.leer:has(> .opts) > .atajos  { grid-area: 6 / 1 / 7 / -1; }
+  article.leer:has(> .opts) > .acciones{ grid-area: 7 / 1 / 8 / -1; }
+  article.leer:has(> .opts) > .dform   { grid-area: 8 / 1 / 9 / -1; }
+  article.leer:has(> .opts) > .fb      { grid-area: 9 / 1 / 10 / -1; }
+  article.leer:has(> .opts) > .sig     { grid-area: 10 / 1 / 11 / -1; }
+  /* Caso: contexto a la izquierda; la pregunta, encima de sus opciones, siempre a la vista */
+  article.leer:has(> .caso):has(> .opts) { grid-template-rows: auto auto 1fr auto auto auto auto auto auto auto; }
+  article.leer:has(> .opts) > .caso { grid-area: 2 / 1 / 4 / 2; }
+  article.leer:has(> .opts):has(> .caso) > .enun { grid-area: 2 / 2 / 3 / 3; }
+  article.leer:has(> .opts):has(> .caso) > .opts { grid-area: 3 / 2 / 6 / 3; }
+
+  /* sin feedback: acciones a la izquierda y .sig a la derecha en la misma fila */
+  article.leer:has(> .opts):has(> .sig):not(:has(> .fb)) > .acciones { grid-area: 7 / 1 / 8 / 2; }
+  article.leer:has(> .opts):has(> .sig):not(:has(> .fb)) > .sig { grid-area: 7 / 2 / 8 / 3; justify-self: end; align-self: center; margin-top: 8px; }
+
+  /* solo texto: el enunciado es el protagonista */
+  article.leer:has(> .opts):not(:has(> .zoom)):not(:has(> .caso)):not(:has(> .opts.fila)):not(:has(> .opts.imgs)) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  article.leer:has(> .opts):not(:has(> .zoom)):not(:has(> .caso)):not(:has(> .opts.fila)):not(:has(> .opts.imgs)) > .enun { font-size: 23px; line-height: 1.45; font-weight: 600; max-width: none; }
+
+  /* fila numérica sin figura ni caso: una columna centrada */
+  article.leer:has(> .opts.fila):not(:has(> .zoom)):not(:has(> .caso)) {
+    max-width: 860px; margin: 0 auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+  }
+  article.leer:has(> .opts.fila):not(:has(> .zoom)):not(:has(> .caso)) > * { grid-area: auto; }
+  article.leer:has(> .opts.fila):not(:has(> .zoom)):not(:has(> .caso)) > .opts.fila { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 8px; }
+  article.leer:has(> .opts.fila) > .opts.fila { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  article.leer:has(> .opts.fila):not(:has(> .zoom)):not(:has(> .caso)) > .opts.fila { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* cuatro gráficas 2x2, con alto limitado para verlas a 768 px */
+  .opts.imgs .opt img { height: clamp(120px, calc((100vh - var(--head-h) - 345px) / 2), 300px); object-fit: contain; }
+
+  /* ejercicio de desarrollo: DOM plano, una columna de lectura */
+  article.leer:has(> h1.titulo) { max-width: 820px; }
+
+  /* figura */
+  .zoom img { max-height: 46vh; max-width: 100%; width: auto; object-fit: contain; }
+
+  /* ---------- feedback aprovechando el ancho ---------- */
+  .fb { padding: 18px 24px 10px; }
+  .fb p { max-width: 72ch; }
+  .fb ol.ex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; }
+  .fb ol.ex li { margin: 0; }
+  .fb table.ideas { width: 100%; }
+
+  /* detalle desplegado en resultados */
+  .rq .cuerpo { max-width: 900px; }
+  .rq .cuerpo .opts.fila { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rq .cuerpo .enun { max-width: 68ch; }
+
+  /* ---------- inicio ---------- */
+  .home { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; }
+  .ajustes { position: sticky; top: calc(var(--head-h) + 16px); padding: 22px 26px 26px; }
+  .modo > a, .modo > button, .modo > div { padding: 20px 20px 20px 26px; }
+  .modo .d { font-size: 17px; max-width: 60ch; }
+
+  /* ---------- ejercicios: bloques de tema en dos columnas ---------- */
+  :is(main, main div, main section):has(> .tema-bloque) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; align-items: start;
+  }
+  :is(main, main div, main section):has(> .tema-bloque) > :not(.tema-bloque) { grid-column: 1 / -1; }
+
+  /* ---------- estadísticas ---------- */
+  .stats { gap: 32px 40px; }
+  .stats .limn { max-height: 360px; }
+
+  /* ---------- atajos dibujados en el control ---------- */
+  .opts.lista .opt { position: relative; }
+  .opts.fila .opt { position: relative; }
+}
+
+/* Atajos como teclas pequeñas: solo con ratón */
+@media (hover: hover) and (min-width: 1024px) {
+  .opts:not(.imgs) .opt::after {
+    position: absolute; top: 10px; right: 10px; min-width: 22px; height: 22px; padding: 0 5px;
+    font: 500 14px/20px var(--cond); text-align: center; color: var(--tinta2);
+    background: var(--claro); border: 1px solid rgba(31, 42, 82, .4); border-bottom-width: 2px; border-radius: 3px;
+  }
+  .opts:not(.imgs):not(.fila) .opt { padding-right: 60px; }
+  .opts.fila .opt { padding-top: 28px; }
+  .opts:not(.imgs) .opt:nth-child(1)::after { content: "1"; }
+  .opts:not(.imgs) .opt:nth-child(2)::after { content: "2"; }
+  .opts:not(.imgs) .opt:nth-child(3)::after { content: "3"; }
+  .opts:not(.imgs) .opt:nth-child(4)::after { content: "4"; }
+  .opts.done:not(.imgs) .opt:nth-child(n)::after { content: none; display: none; }
+  #b-blank::after, #b-sig::after {
+    display: inline-block; margin-left: 4px; padding: 2px 6px; font: 500 14px/1 var(--cond); letter-spacing: .02em;
+    border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 3px; opacity: .7;
+  }
+  #b-blank::after { content: "B"; }
+  #b-sig::after { content: "Espacio"; }
+}
+
+/* Anchos grandes */
+@media (min-width: 1600px) {
+  main { max-width: 1480px; }
+  .home { gap: 64px; }
+  .enun { font-size: 21px; }
+  .opt { font-size: 19px; }
+  .fb, .fb table.ideas, .fb ol.ex li { font-size: 18px; }
+  article.leer:has(> .opts):not(:has(> .zoom)):not(:has(> .caso)):not(:has(> .opts.fila)):not(:has(> .opts.imgs)) > .enun { font-size: 26px; }
+}
+
+/* Portátiles de poca altura (1366x768): compactar */
+@media (min-width: 1024px) and (max-height: 820px) {
+  :root { --head-h: 100px; }
+  .drum { height: 60px; }
+  main { padding: 14px 24px 40px; }
+  .leer { padding: 12px 22px 14px; }
+  .meta { padding-bottom: 6px; margin-bottom: 10px; }
+  .enun { font-size: 17.5px; line-height: 1.5; margin-bottom: 10px; }
+  .zoom { margin-bottom: 8px; }
+  .zoom img { max-height: 40vh; }
+  .caso { margin-bottom: 10px; }
+  .caso summary { padding: 5px 12px; font-size: 18px; }
+  .caso .cb { padding: 2px 12px 8px; font-size: 15.5px; line-height: 1.4; }
+  .caso .cb p { margin-bottom: 4px; }
+  .caso table.tab { font-size: 15px; margin: 2px 0 6px; }
+  .caso table.tab th, .caso table.tab td { padding: 2px 8px; }
+  .caso .zoom { margin-bottom: 4px; }
+  .caso .zoom img { max-height: 30vh; }
+  .opts.lista .opt { margin-bottom: 6px; }
+  .opt { padding: 9px 14px 9px 10px; line-height: 1.45; gap: 12px; }
+  .opts.fila { gap: 8px; }
+  .atajos { margin: 4px 0 8px; }
+  .acciones { margin-top: 2px; }
+  .hero { margin: 0 0 18px; }
+}
+
+/* =====================================================================
+   MÓVIL (<= 600 px)
+   ===================================================================== */
+@media (max-width: 600px) {
+  :root { --head-h: 104px; }
+  body { font-size: 17px; }
+  table.tab th:first-child, table.tab td:first-child { white-space: normal; min-width: 90px; }
+  .meta .qt { display: none; }
+  .limn text { font-size: 24px; }
+  .limn circle { r: 7px; }
+  .escala svg text { display: none; }
+  main { padding: 16px 12px 32px; }
+  .enun, .ot, .opt, .fb, .msg { overflow-wrap: break-word; }
+
+  /* cabecera táctil */
+  .bar { height: 54px; padding: 0 10px; gap: 8px; font-size: 17px; }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  #nav { gap: 6px; }
+  #nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 5px; border-bottom-width: 0; box-shadow: inset 0 -3px 0 transparent; }
+  #nav a:hover, #nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--tinta); }
+  .bar .btn.small { min-height: 44px; padding: 0 10px; font-size: 17px; }
+  .drum { height: 48px; }
+
+  /* texto mínimo 17 px */
+  .hint, .fig-cap, .leyenda, .atajos, .fuente, .caso .cb, table.ideas, table.ideas th, ol.ex li, .rq summary,
+  .modo .d, .chip small, .etq, .mira .nm small, .escala-ej, .paso .rs, .meta, .campo { font-size: 17px; }
+  .enun { font-size: 18px; }
+  .dform textarea { font-size: 17px; }
+  .campo input, .paso input { font-size: 20px; min-height: 48px; }
+  .campo { flex: 1 1 120px; }
+  .campo input { width: 100%; }
+
+  /* zonas táctiles */
+  .btn, .btn.small { min-height: 48px; }
+  .chip { min-height: 48px; padding: 10px 12px; }
+  .caso summary { min-height: 48px; align-items: center; font-size: 19px; }
+  .rq summary { min-height: 56px; }
+  .ej-fila { min-height: 56px; }
+  .modo > a, .modo > button, .modo > div { min-height: 64px; padding: 16px 12px 16px 20px; }
+  .paso .fila input { flex: 1 1 120px; width: auto; }
+
+  /* opciones */
+  .opt { min-height: 56px; padding: 12px 12px 12px 10px; align-items: flex-start; font-size: 17.5px; gap: 12px; }
+  .k { width: 34px; height: 34px; font-size: 20px; }
+  .opts.lista .opt { margin-bottom: 10px; }
+  .opts.fila .opt { padding: 12px 8px; }
+  .opts.imgs { grid-template-columns: minmax(0, 1fr); }
+  .opts.imgs .opt { align-items: stretch; }
+  .opts.imgs .opt img { max-height: 165px; object-fit: contain; }
+  .zoom img { max-height: 42vh; max-width: 100%; width: auto; object-fit: contain; }
+  .atajos { display: none; }
+
+  /* acciones */
+  .acciones { gap: 10px; }
+  .acciones > .btn { flex: 1 1 calc(50% - 5px); justify-content: center; }
+  .acciones > .push { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; order: -1; }
+  .acciones > .push .btn { width: 100%; justify-content: center; }
+  .dform .linea .btn { flex: 1 1 0; justify-content: center; }
+
+  /* Siguiente pegajosa abajo cuando hay feedback */
+  .fb ~ .sig {
+    position: sticky; bottom: 0; z-index: 20; flex-wrap: nowrap; align-items: stretch;
+    margin: 18px -14px -16px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--claro); border-top: 2px solid var(--tinta);
+  }
+  .fb ~ .sig .btn { justify-content: center; white-space: nowrap; }
+  .fb ~ .sig .btn.primary { flex: 1 1 0; }
+  .fb ~ .sig .btn.ghost { flex: none; }
+  #toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  /* tira del simulacro */
+  .tira { padding-bottom: env(safe-area-inset-bottom); }
+  .tira .nums { gap: 8px; padding: 8px 10px 12px; }
+  .tira .nums button { width: 48px; height: 48px; font-size: 19px; }
+  .tira .btn { min-height: 56px; }
+
+  /* resultados */
+  .rq .cuerpo { padding: 6px 12px 16px; }
+
+  /* imagen ampliada: más grande que la pantalla, se arrastra */
+  .modal-back { padding: 8px; }
+  .modal.img { width: 96vw; max-width: 96vw; max-height: 92vh; padding: 6px; overflow: auto; touch-action: pan-x pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .modal.img img { width: 900px; min-width: 900px; max-width: none; max-height: none; height: auto; margin: 0; }
+  .modal .linea .btn { min-width: 48px; }
+}
